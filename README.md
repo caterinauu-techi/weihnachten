@@ -2,5 +2,5 @@
 
 Seite: https://caterinauu-techi.github.io/weihnachten/
 
-Video austauschen: in `index.html` ganz oben die `VIDEO_ID` ändern (Teil des Google-Drive-Links zwischen `/d/` und `/view`).
-Das Video muss in Drive für „Jeder mit dem Link“ freigegeben sein. Hintergrund: `karte.jpg`.
+Video austauschen: neue MP4-Datei (höchstens 100 MB) ins Projekt legen und in `index.html` ganz oben bei `VIDEO_DATEI` den Dateinamen eintragen.
+Vorschaubild: `poster.jpg`. Hintergrund: `karte.jpg`.
