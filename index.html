@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Frohe Weihnachten</title>
+<script>
+/* ============ HIER ÄNDERN ============
+   VIDEO_ID = der Teil des Google-Drive-Links zwischen /d/ und /view
+   Beispiel: https://drive.google.com/file/d/ABC123/view  ->  "ABC123"
+   Das Video muss in Drive für „Jeder mit dem Link“ freigegeben sein. */
+const VIDEO_ID   = "1gFNtj4WhLvRxqofwiapQe7HwvBhr0JMN";
+const TITEL      = "Frohe Weihnachten";
+const UNTERTITEL = "und ein glückliches neues Jahr";
+/* ===================================== */
+</script>
+<style>
+@font-face{font-family:"Great Vibes";src:url("GreatVibes.ttf") format("truetype");font-display:swap}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{
+  font-family:Georgia,"Times New Roman",serif;color:#fff;text-align:center;
+  background:#10231c radial-gradient(circle at 50% 20%,#2f5a47,#10231c 70%);
+  min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:28px 16px 36px;overflow-x:hidden;
+}
+body::before{content:"";position:fixed;inset:-24px;z-index:-1;background:url("karte.jpg") center/cover no-repeat;filter:blur(3px) brightness(.36) saturate(.9)}
+h1{font-family:"Great Vibes",cursive;font-weight:400;font-size:clamp(3rem,13vw,6.5rem);line-height:1.05;color:#ffecbe;text-shadow:0 3px 14px rgba(0,0,0,.6)}
+p.sub{font-style:italic;font-size:clamp(1.05rem,4.2vw,1.6rem);margin:.5rem 0 1.6rem;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.frame{position:relative;z-index:6;width:min(100%,960px);background:#fff;padding:8px;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.video{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#000}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+a.btn{display:inline-block;margin-top:1.4rem;padding:.8rem 1.5rem;border-radius:999px;border:1.5px solid #ffecbe;color:#ffecbe;text-decoration:none;font-size:1.05rem;background:rgba(0,0,0,.25)}
+a.btn:hover,a.btn:focus{background:#ffecbe;color:#142a22}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.85;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(var(--dx),110vh,0)}}
+@media (prefers-reduced-motion:reduce){.snow{display:none}}
+</style>
+</head>
+<body>
+<div class="snow" aria-hidden="true"></div>
+<h1 id="t"></h1>
+<p class="sub" id="s"></p>
+<div class="frame"><div class="video">
+  <iframe id="v" title="Weihnachtsvideo" allow="autoplay; fullscreen" allowfullscreen></iframe>
+</div></div>
+<a class="btn" id="l" target="_blank" rel="noopener">Video im Vollbild öffnen</a>
+<script>
+document.getElementById("t").textContent=TITEL;
+document.getElementById("s").textContent=UNTERTITEL;
+document.getElementById("v").src="https://drive.google.com/file/d/"+VIDEO_ID+"/preview";
+document.getElementById("l").href="https://drive.google.com/file/d/"+VIDEO_ID+"/view";
+const sn=document.querySelector(".snow");
+for(let i=0;i<45;i++){const f=document.createElement("i");const r=2+Math.random()*5;
+  f.style.cssText=`left:${Math.random()*100}%;width:${r}px;height:${r}px;--dx:${(Math.random()*120-60).toFixed(0)}px;animation-duration:${(7+Math.random()*9).toFixed(1)}s;animation-delay:${(-Math.random()*16).toFixed(1)}s;opacity:${(.4+Math.random()*.5).toFixed(2)}`;
+  sn.appendChild(f);}
+</script>
+</body>
+</html>
